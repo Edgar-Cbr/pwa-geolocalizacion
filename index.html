@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="description" content="GeoPWA UTXJ - Práctica guiada de geolocalización, mapas interactivos con Leaflet.js y acceso al dispositivo." />
+  <title>GeoPWA UTXJ · Geolocalización</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+
+  <!-- Leaflet.js CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Leaflet.js Script -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+    defer
+  ></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div>
+        <p class="eyebrow">UTXJ · IDGS 10° · SEMANA 13</p>
+        <h1>GeoPWA UTXJ</h1>
+        <p class="subtitle">Práctica de Geolocalización y Sensores Web</p>
+      </div>
+      <div class="status-badges">
+        <span id="sw-estado" class="badge badge-neutral">SW: Verificando...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel controles" aria-label="Controles de ubicación y sensores">
+      <div class="acciones">
+        <button id="btn-ubicar" type="button" class="btn btn-primary">
+          Obtener Ubicación
+        </button>
+        <button id="btn-rastrear" type="button" class="btn btn-secondary">
+          Iniciar Rastreo Continuo
+        </button>
+        <button id="btn-vibrar" type="button" class="btn btn-accent">
+          Vibrar
+        </button>
+        <button id="btn-limpiar-destino" type="button" class="btn btn-ghost" hidden disabled>
+          Limpiar Destino
+        </button>
+      </div>
+
+      <div id="mensaje-estado" class="mensaje-estado info" role="status" aria-live="polite">
+        Presiona <strong>Obtener Ubicación</strong> o inicia el rastreo continuo para consultar tu GPS.
+      </div>
+    </section>
+
+    <section class="grid-info" aria-label="Información de coordenadas y destino">
+      <article class="card">
+        <h2>Coordenadas Actuales</h2>
+        <p id="coordenadas" class="coord-valor">Esperando coordenadas...</p>
+      </article>
+
+      <article class="card">
+        <h2>Precisión y Actualización</h2>
+        <p id="precision" class="meta-valor">Sin lecturas todavía.</p>
+      </article>
+
+      <article class="card">
+        <h2>Destino y Proximidad</h2>
+        <p id="destino-info" class="meta-valor">
+          Haz clic en cualquier punto del mapa para fijar un destino (radio de llegada: 50 m).
+        </p>
+      </article>
+    </section>
+
+    <section class="panel mapa-wrapper">
+      <div id="mapa" role="region" aria-label="Mapa interactivo de ubicación"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Unidad II · Laboratorio 1 — Acceso al Dispositivo en PWA (Geolocation API + Leaflet.js + Vibration API)</p>
+  </footer>
+</body>
+</html>
